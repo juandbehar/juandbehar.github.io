@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan David Behar — Design Engineer</title>
+<meta name="description" content="Portfolio and CV of Juan David Behar: I design interfaces and build them in working code with AI, for data-heavy B2B web apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --fg:#141518; --muted:#5b616b; --line:#e7e9ee;
+    --card:#f7f8fa; --accent:#1d6f5c; --accent-fg:#ffffff; --chip:#eef1f4;
+    --ph:#eceef2; --ph-fg:#8a9099;
+    --maxw:860px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1114; --fg:#e9eaed; --muted:#9aa1ac; --line:#23262c;
+      --card:#16191e; --accent:#3fae92; --accent-fg:#06110d; --chip:#1c2026;
+      --ph:#1a1d23; --ph-fg:#6b727c;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1114; --fg:#e9eaed; --muted:#9aa1ac; --line:#23262c;
+    --card:#16191e; --accent:#3fae92; --accent-fg:#06110d; --chip:#1c2026;
+    --ph:#1a1d23; --ph-fg:#6b727c;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    line-height:1.6; font-size:17px;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 16px}
+  header.site{padding:64px 0 20px}
+  h1{font-size:2.1rem; line-height:1.15; margin:0 0 6px; letter-spacing:-.02em}
+  .role{color:var(--accent); font-weight:600; margin:0 0 16px}
+  .lead{color:var(--muted); font-size:1.08rem; max-width:62ch; margin:0 0 20px}
+  .contact{display:flex; flex-wrap:wrap; gap:8px 18px; font-size:.95rem}
+  .contact a{color:var(--fg); text-decoration:none; border-bottom:1px solid var(--line)}
+  .contact a:hover{border-color:var(--accent)}
+
+  /* Tabs */
+  nav.tabs{position:sticky; top:0; z-index:5; background:var(--bg);
+    display:flex; gap:4px; padding:10px 0 0; margin-top:8px;
+    border-bottom:1px solid var(--line)}
+  nav.tabs button{
+    appearance:none; background:none; border:0; cursor:pointer;
+    font:inherit; font-weight:600; color:var(--muted);
+    padding:12px 16px; border-bottom:2px solid transparent; margin-bottom:-1px}
+  nav.tabs button:hover{color:var(--fg)}
+  nav.tabs button[aria-selected="true"]{color:var(--accent); border-bottom-color:var(--accent)}
+
+  .panel{display:none; padding-top:30px}
+  .panel.active{display:block}
+
+  .divider{height:1px; background:var(--line); border:0; margin:36px 0}
+  h2.section{font-size:.82rem; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); margin:0 0 22px; font-weight:600}
+
+  /* Portfolio */
+  .case{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin:0 0 22px}
+  .case h3{font-size:1.32rem; margin:0 0 4px; letter-spacing:-.01em}
+  .case .meta{color:var(--muted); font-size:.9rem; margin:0 0 16px}
+  .case .one{font-size:1.05rem; margin:0 0 18px}
+  .grid{display:grid; grid-template-columns:120px 1fr; gap:10px 18px; margin:0 0 6px}
+  .grid dt{color:var(--accent); font-weight:600; font-size:.9rem; padding-top:1px}
+  .grid dd{margin:0}
+  .ph{margin-top:18px; background:var(--ph); color:var(--ph-fg); border:1px dashed var(--line);
+      border-radius:12px; min-height:180px; display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:20px; font-size:.9rem}
+  .shot{margin:18px 0 0}
+  .shot img{width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:12px}
+  .shot figcaption{color:var(--muted); font-size:.82rem; margin-top:8px}
+  .hero{margin:0 0 30px}
+  /* framed treatment for tall/narrow screenshots */
+  .frame{background:var(--chip); border:1px solid var(--line); border-radius:16px;
+         padding:24px; display:flex; justify-content:center}
+  .frame img{width:100%; max-width:460px; height:auto; border:1px solid var(--line);
+             border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.16)}
+  /* HTML reproduction of the savings report (crisp at any size, demo data) */
+  .rp-report{background:#fff; color:#16303a; width:100%; max-width:560px; border-radius:12px;
+             overflow:hidden; border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.16);
+             font-size:13px; line-height:1.4}
+  .rp-head{background:#0d6e7a; color:#fff; display:flex; justify-content:space-between;
+           align-items:center; padding:13px 18px}
+  .rp-head .rp-brand{font-weight:700; letter-spacing:.03em}
+  .rp-head .rp-date{font-size:12px; opacity:.92}
+  .rp-body{padding:16px 18px 18px}
+  .rp-top{display:flex; gap:14px; justify-content:space-between; flex-wrap:wrap; margin-bottom:14px}
+  .rp-title h4{margin:0 0 4px; font-size:16px; color:#0d2b34}
+  .rp-title p{margin:0; font-size:12px; color:#5b6b72}
+  .rp-site{background:#f2f6f7; border-radius:8px; padding:10px 12px; font-size:12px; min-width:210px}
+  .rp-site h5{margin:0 0 6px; font-size:12px; color:#0d2b34}
+  .rp-site .rp-si{display:flex; justify-content:space-between; gap:12px; color:#3a4a50}
+  .rp-row{border:1px solid #e4eaec; border-radius:8px; padding:9px 12px; margin:0 0 8px;
+          display:grid; grid-template-columns:96px 1fr 1fr 1fr; gap:6px; align-items:center}
+  .rp-row .rp-lbl{font-weight:700; color:#0d2b34}
+  .rp-cell .rp-k{display:block; font-size:10px; color:#6b7b82; text-transform:uppercase; letter-spacing:.04em}
+  .rp-cell .rp-v{font-weight:700; color:#16303a}
+  .rp-chart{border:1px solid #e4eaec; border-radius:8px; padding:12px 14px; margin:10px 0}
+  .rp-chart .rp-ct{font-size:11px; color:#5b6b72; margin:0 0 8px}
+  .rp-bars{display:flex; align-items:flex-end; gap:4px; height:84px}
+  .rp-bars .rp-bar{flex:1; background:#0d6e7a; border-radius:3px 3px 0 0; min-height:4px}
+  .rp-months{display:flex; gap:4px; margin-top:5px}
+  .rp-months span{flex:1; text-align:center; font-size:9px; color:#6b7b82}
+  .rp-tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px}
+  .rp-tile{background:#f2f6f7; border-radius:8px; padding:9px 8px; text-align:center}
+  .rp-tile .rp-k{display:block; font-size:10px; color:#6b7b82; text-transform:uppercase; letter-spacing:.03em}
+  .rp-tile .rp-v{font-weight:700; color:#16303a; font-size:13px; margin-top:2px}
+  .rp-note{font-size:11px; color:#7a8a90; margin-top:10px}
+  @media (max-width:560px){
+    .rp-row{grid-template-columns:1fr 1fr 1fr}
+    .rp-row .rp-lbl{grid-column:1 / -1; margin-bottom:2px}
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+  .chip{background:var(--chip); color:var(--muted); border-radius:999px; padding:5px 12px; font-size:.82rem}
+
+  /* CV */
+  .job{margin:0 0 26px}
+  .job h3{font-size:1.14rem; margin:0 0 2px}
+  .job .when{color:var(--muted); font-size:.9rem; margin:0 0 10px}
+  .job p{margin:0 0 10px}
+  .job ul{margin:8px 0 0; padding-left:1.15rem}
+  .job li{margin:0 0 7px}
+  .cv-head{font-size:1.05rem}
+  .skills dt{color:var(--accent); font-weight:600; font-size:.9rem; margin-top:12px}
+  .skills dd{margin:2px 0 0}
+
+  footer.site{color:var(--muted); font-size:.9rem; padding:8px 0 64px}
+  footer.site p{margin:6px 0}
+
+  @media (max-width:560px){
+    header.site{padding:44px 0 16px}
+    h1{font-size:1.72rem}
+    nav.tabs button{padding:12px 12px}
+    .grid{grid-template-columns:1fr; gap:2px 0}
+    .grid dt{padding-top:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1>Juan David Behar</h1>
+    <p class="role">Design engineer · I design interfaces and build them in code with AI</p>
+    <p class="lead">I design interfaces and build them in working code. For three years I have owned the interface of a data-heavy B2B platform across its three versions, prototyping in real front-end with AI tools, so every decision is tested on something that runs, not a mockup. My background is human-centered design; my craft is turning dense data into something simple and making it real fast.</p>
+    <div class="contact">
+      <a href="mailto:juandbehar@gmail.com">juandbehar@gmail.com</a>
+      <a href="https://www.linkedin.com/in/juandbehar93/">linkedin.com/in/juandbehar93</a>
+      <span>Spain &amp; Colombia · Remote</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button id="tab-work" role="tab" aria-controls="panel-work" aria-selected="true">Portfolio</button>
+    <button id="tab-cv" role="tab" aria-controls="panel-cv" aria-selected="false">CV</button>
+  </nav>
+
+  <!-- ========== PORTFOLIO ========== -->
+  <section id="panel-work" class="panel active" role="tabpanel" aria-labelledby="tab-work">
+
+    <figure class="shot hero">
+      <img src="Ops%20Center/Home%202026-11-30%20220533.png" alt="Monitoring platform — portfolio overview">
+    </figure>
+
+    <h2 class="section">Selected work</h2>
+
+    <article class="case">
+      <h3>Operations Center — from alert noise to a ranked short list</h3>
+      <p class="meta">Product designer and product owner · platform 2026 version</p>
+      <p class="one">Operators were drowning in hundreds of technical alerts with no priorities. I designed a view that turns them into one short list, ranked by how much money is at stake in each plant.</p>
+      <dl class="grid">
+        <dt>Problem</dt><dd>Hundreds of raw alerts per customer, all looking equally urgent. The real question — "which plants are actually losing money right now?" — was buried.</dd>
+        <dt>Approach</dt><dd>Pure information design. I started from what customers kept repeating in discovery, then reorganized every brand's alerts to cut the noise and surface only what a human needs to act on.</dd>
+        <dt>Decisions</dt><dd>Rank by money at stake, not by alert count. Collapse system-resolved noise. Show a prediction of whether each plant will meet its generation contract, so the list is forward-looking, not just a log.</dd>
+        <dt>Outcome</dt><dd>The centerpiece of the 2026 platform. Alerts that get human action went from a very low baseline to a large share of the actionable ones.</dd>
+      </dl>
+      <figure class="shot">
+        <img src="Ops%20Center/ops%202026-11-30%20220940.png" alt="Operations Center — O&amp;M priorities ranked by value at risk">
+        <figcaption>O&amp;M priorities, ranked by value at risk. Site names removed.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case">
+      <h3>Performance reports — measuring savings against the real contract</h3>
+      <p class="meta">Product designer · customer-facing reports</p>
+      <p class="one">Reports measured solar savings against the calendar year, which almost never matches a customer's contract year. I redesigned them to speak the customer's own terms.</p>
+      <dl class="grid">
+        <dt>Problem</dt><dd>Customers couldn't reconcile the numbers with their contract. The report answered a question they weren't asking.</dd>
+        <dt>Approach</dt><dd>Re-anchored the whole report to each customer's contract year, and added the generation target, cumulative contract savings and prices that rise as the contract says.</dd>
+        <dt>Decisions</dt><dd>Design the report around trust: numbers a customer can check against their own electricity bill, plus a monthly email that tells each one exactly what to fix on their side so the report comes out complete.</dd>
+        <dt>Outcome</dt><dd>The first version of that email reached every target account and 29% clicked through.</dd>
+      </dl>
+      <figure class="shot">
+        <div class="frame">
+          <div class="rp-report" role="img" aria-label="Solar savings report measured against the customer's contract year">
+            <div class="rp-head">
+              <span class="rp-brand">Energy savings report</span>
+              <span class="rp-date">31 Oct 2026</span>
+            </div>
+            <div class="rp-body">
+              <div class="rp-top">
+                <div class="rp-title">
+                  <h4>Solar Energy Savings Report</h4>
+                  <p>Period: 01 Oct 2026 – 31 Oct 2026 · Report: 0000</p>
+                </div>
+                <div class="rp-site">
+                  <h5>Site information</h5>
+                  <div class="rp-si"><span>Capacity</span><span>430 kWp</span></div>
+                  <div class="rp-si"><span>Live since</span><span>01 Jun 2024</span></div>
+                  <div class="rp-si"><span>Tariff</span><span>GDMTH</span></div>
+                </div>
+              </div>
+              <div class="rp-row">
+                <span class="rp-lbl">Period</span>
+                <span class="rp-cell"><span class="rp-k">Solar gen.</span><span class="rp-v">48,488 kWh</span></span>
+                <span class="rp-cell"><span class="rp-k">Expected</span><span class="rp-v">49,400 kWh</span></span>
+                <span class="rp-cell"><span class="rp-k">Performance</span><span class="rp-v">98.2%</span></span>
+              </div>
+              <div class="rp-row">
+                <span class="rp-lbl">Contract<br>(Year 3)</span>
+                <span class="rp-cell"><span class="rp-k">Solar gen.</span><span class="rp-v">302,900 kWh</span></span>
+                <span class="rp-cell"><span class="rp-k">Expected</span><span class="rp-v">265,609 kWh</span></span>
+                <span class="rp-cell"><span class="rp-k">Performance</span><span class="rp-v">114.0%</span></span>
+              </div>
+              <div class="rp-chart">
+                <p class="rp-ct">Monthly solar generation (kWh)</p>
+                <div class="rp-bars">
+                  <div class="rp-bar" style="height:45%"></div>
+                  <div class="rp-bar" style="height:50%"></div>
+                  <div class="rp-bar" style="height:66%"></div>
+                  <div class="rp-bar" style="height:80%"></div>
+                  <div class="rp-bar" style="height:77%"></div>
+                  <div class="rp-bar" style="height:70%"></div>
+                  <div class="rp-bar" style="height:76%"></div>
+                  <div class="rp-bar" style="height:74%"></div>
+                  <div class="rp-bar" style="height:64%"></div>
+                  <div class="rp-bar" style="height:56%"></div>
+                  <div class="rp-bar" style="height:63%"></div>
+                  <div class="rp-bar" style="height:39%"></div>
+                </div>
+                <div class="rp-months">
+                  <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+                  <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+                </div>
+              </div>
+              <div class="rp-tiles">
+                <div class="rp-tile"><span class="rp-k">Cost without solar</span><span class="rp-v">$124,869</span></div>
+                <div class="rp-tile"><span class="rp-k">Cost with solar</span><span class="rp-v">$540</span></div>
+                <div class="rp-tile"><span class="rp-k">Savings this period</span><span class="rp-v">$124,329</span></div>
+              </div>
+              <div class="rp-tiles">
+                <div class="rp-tile"><span class="rp-k">CO₂ this period</span><span class="rp-v">21.5 t</span></div>
+                <div class="rp-tile"><span class="rp-k">CO₂ to date</span><span class="rp-v">786.6 t</span></div>
+                <div class="rp-tile"><span class="rp-k">Savings to date</span><span class="rp-v">$5,072,989</span></div>
+              </div>
+              <p class="rp-note">Preventive maintenance keeps the system performing and extends its life.</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>Savings report, anchored to the customer's contract year (reproduction, demo data).</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="Ops%20Center/perf%202026-11-30%20221844.png" alt="Performance against target generation and climate model">
+        <figcaption>Real generation against the contract target and the climate model.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case">
+      <h3>Ask Popular — designing the questions, not just the answers</h3>
+      <p class="meta">Product designer and product owner · AI assistant</p>
+      <p class="one">An AI assistant is only as good as what people think to ask it. I ran discovery to find the real questions and designed them into the interface.</p>
+      <dl class="grid">
+        <dt>Problem</dt><dd>Operators had the data but drawing conclusions took manual work and platform expertise. A blank chat box would have reproduced the same wall.</dd>
+        <dt>Approach</dt><dd>Discovery with customer teams to collect the real questions operators actually ask, which defined what the assistant had to answer.</dd>
+        <dt>Decisions</dt><dd>Suggested questions built into the UI, because vague prompts give vague answers. Data isolated per customer. Pilots before selling.</dd>
+        <dt>Outcome</dt><dd>Launched in 2026; adoption grew over the first months with no account dropping it. I own it beyond launch: I ship versioned releases, onboard new customers, and tune how it answers and what it shows from real usage.</dd>
+      </dl>
+      <figure class="shot">
+        <div class="frame">
+          <img src="Ask%20Popular/open%202026-11-30%20223519.png" alt="Ask Popular — AI assistant with suggested questions">
+        </div>
+        <figcaption>The assistant opens with suggested questions, not a blank box.</figcaption>
+      </figure>
+    </article>
+
+    <hr class="divider">
+
+    <h2 class="section">How I work</h2>
+    <p style="margin-top:-6px">I design in code. I prototype interfaces in working front-end with AI tools, so what I hand off already runs and the hard calls are settled on something real. I also design the behavior of our AI assistant, from how it answers to the guardrails on what it does. My background is human-centered design (design thinking and service design), applied to complex, data-heavy products where the hard part is making dense information feel simple. Engineering reviews the code that ships to production.</p>
+    <div class="chips">
+      <span class="chip">Design in code</span>
+      <span class="chip">Prototyping in working front-end</span>
+      <span class="chip">AI-native build (Claude Code)</span>
+      <span class="chip">Human-centered design</span>
+      <span class="chip">Information design</span>
+      <span class="chip">UX / UI</span>
+      <span class="chip">Design for AI agents</span>
+      <span class="chip">B2B SaaS</span>
+    </div>
+  </section>
+
+  <!-- ========== CV ========== -->
+  <section id="panel-cv" class="panel" role="tabpanel" aria-labelledby="tab-cv" hidden>
+
+    <h2 class="section">Profile</h2>
+    <p class="cv-head" style="margin-top:-6px">Product manager and designer with four years building B2B products, now leading the monitoring product at a solar technology company with customers across Latin America and the United States. I design the interface, run discovery, and prototype in working code with AI tools. The design, discovery and prototypes are mine end to end; engineering reviews the code that ships to production.</p>
+    <p>Before product I ran field projects in Colombia, Mexico and the U.S. It left me a habit I bring to any product: understanding how the people who will use it really work before deciding what to build.</p>
+
+    <hr class="divider">
+
+    <h2 class="section">Experience</h2>
+
+    <div class="job">
+      <h3>Product manager and designer · Popular Power</h3>
+      <p class="when">Aug 2023 – Present · Bogotá, Colombia (remote)</p>
+      <p>Popular Power builds the software solar companies across Latin America and the U.S. use to monitor and operate their plants: more than 700 MW across 14,000 sites. I lead the monitoring product and own its interface design.</p>
+      <ul>
+        <li>Owned the interface design and roadmap of all three versions of the platform (2024, 2025, 2026).</li>
+        <li>Designed the Operations Center, which turns hundreds of raw alerts into one short, money-ranked list of what matters. Built part of the backend with AI tools, reviewed by engineering.</li>
+        <li>Led discovery for the platform's AI assistant and designed suggested questions into the interface so operators get useful answers.</li>
+        <li>Redesigned the customer performance reports and fixed calculation errors that distorted them, giving reports back to sites that had none.</li>
+        <li>Co-led an AI-assisted integration sprint: technical analysis for five equipment brands in parallel, all working in about ten days. Took part in all 21 of the platform's inverter integrations.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>iluméxico</h3>
+      <p class="when">May 2022 – Aug 2023 · Remote (Mexico, Colombia, U.S.)</p>
+      <ul>
+        <li>Product Manager for the web and mobile tools used by solar installers across three countries.</li>
+        <li>Led operations of the U.S. subsidiary and the rollout of 300 off-grid solar home systems: 500 kWp installed and energy for roughly 900 people.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Project Manager · Hybrytec</h3>
+      <p class="when">Dec 2020 – May 2022 · Bogotá, Colombia (remote)</p>
+      <ul>
+        <li>Led a 200-system solar project in Colombia's Orinoquía (82 kWp, ~800 people with energy access) and designed the business model that opened a larger partnership.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <h3>Compartamos con Colombia</h3>
+      <p class="when">Dec 2017 – Dec 2020 · Sustainability Consultant / Analyst</p>
+      <ul>
+        <li>Built corporate sustainability and ESG risk strategies for financial institutions, and coordinated more than 20 consulting projects with non-profits.</li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <h2 class="section">Education</h2>
+    <div class="job">
+      <h3>Bachelor of Business Administration (BBA) · Universidad de los Andes</h3>
+      <p class="when">2012 – 2017 · Emphasis in Design (2013–2017): human-centered design, design thinking and service design.</p>
+    </div>
+    <div class="job">
+      <h3>Master in Business Analytics &amp; Data Strategy · EAE Business School</h3>
+      <p class="when">2025 – 2026</p>
+    </div>
+    <div class="job">
+      <h3>International exchange · Maastricht University School of Business and Economics</h3>
+      <p class="when">2015</p>
+    </div>
+
+    <hr class="divider">
+
+    <h2 class="section">Skills</h2>
+    <dl class="skills">
+      <dt>Design</dt><dd>Human-centered design (design thinking, service design) · end-to-end product design for web apps · UX / UI · information design for data-heavy products · prototyping · design QA</dd>
+      <dt>Product</dt><dd>Customer discovery · PRDs and acceptance criteria · roadmap and prioritization · working embedded with engineering · customer success and escalations</dd>
+      <dt>AI &amp; build</dt><dd>AI-assisted design and prototyping with Claude Code · building front-end and internal tools under engineering review · SQL and Python at a conceptual level, applied through Claude Code</dd>
+      <dt>Domain</dt><dd>B2B SaaS · distributed and prepaid solar · multi-country, multi-currency products</dd>
+      <dt>Languages</dt><dd>Spanish (native) · English (C1)</dd>
+    </dl>
+  </section>
+
+  <hr class="divider">
+
+  <footer class="site">
+    <p>Platform scale shown is the public figure: more than 700 MW across 14,000 sites. No client or partner names are used.</p>
+    <p>Spain &amp; Colombia · Remote.</p>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var tabs = document.querySelectorAll('nav.tabs button');
+    var map = { 'tab-work':'panel-work', 'tab-cv':'panel-cv' };
+    function select(id){
+      tabs.forEach(function(b){
+        var on = b.id === id;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        var panel = document.getElementById(map[b.id]);
+        if(panel){ panel.classList.toggle('active', on); panel.hidden = !on; }
+      });
+      try{ localStorage.setItem('jdb-tab', id); }catch(e){}
+    }
+    tabs.forEach(function(b){ b.addEventListener('click', function(){ select(b.id); }); });
+    try{
+      var saved = localStorage.getItem('jdb-tab');
+      if(saved && map[saved]){ select(saved); }
+    }catch(e){}
+  })();
+</script>
+<!--
+  PENDIENTE (Juan):
+  - Capturas montadas: Home (hero), ops (Operations Center), rep + perf (reportes), Ask Popular.
+    (rep = reporte de AHORROS, cliente tapado; quedan visibles cifras MXN y folio.) "gen...png" (solo generación) no se usa.
+  - Sube index.html + las carpetas de imágenes al repo de GitHub Pages, conservando las rutas.
+    Pon la URL publicada en los dos CV dirigidos ("Portfolio: [to add]").
+  - Solo escala pública (700 MW, 14.000 sitios), sin nombres de cliente.
+-->
+</body>
+</html>
